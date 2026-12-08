@@ -1,6 +1,6 @@
 [package]
 name = "cargo-semantic-release"
-version = "1.0.0"
+version = "2.0.0"
 description = "Plugin for Cargo to create semantic release"
 edition = "2021"
 authors = [
@@ -23,6 +23,7 @@ thiserror = "2.0.12"
 cargo_toml = "1.0.0"
 serde = { version = "1.0.229", features = ["derive"] }
 toml = "1.1.3"
+tracing = "0.1"
 
 [workspace.metadata.spellcheck]
 config = "spellcheck.toml"
@@ -32,3 +33,11 @@ test_util = []
 
 [dev-dependencies]
 cargo-semantic-release = { path = ".", features = ["test_util"] }
+cucumber = "0.23"
+futures = "0.3"
+
+# Executable specification: the Gherkin scenarios in `tests/features`, traced from the Doorstop
+# items in `reqs/tst`. `harness = false` lets Cucumber print its own output.
+[[test]]
+name = "features"
+harness = false

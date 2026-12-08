@@ -2,6 +2,7 @@ pub use crate::repo::commit::gitmoji::{Gitmoji, GitmojiCommit};
 use thiserror::Error;
 
 mod gitmoji;
+mod scope;
 
 pub trait CommitInterface {
     type Error;
@@ -9,6 +10,7 @@ pub trait CommitInterface {
     fn message(&self) -> &str;
     fn hash(&self) -> &str;
     fn intention(&self) -> &Gitmoji;
+    fn scopes(&self) -> &[String];
 }
 
 #[derive(Debug, Error, PartialEq)]
