@@ -1,6 +1,6 @@
 [package]
 name = "cargo-semantic-release"
-version = "2.0.0"
+version = "2.0.0-rc.1"
 description = "Plugin for Cargo to create semantic release"
 edition = "2021"
 authors = [
